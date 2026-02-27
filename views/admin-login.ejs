@@ -1,0 +1,27 @@
+<!-- Admin Login Page -->
+<%- include('partials/header') %>
+
+<div class="admin-login-container mt-5">
+  <h1>Event Organizer Admin Teacher</h1>
+      <div class="card">
+        <div class="card-body">
+          <!-- Makes POST request to /login route -->
+          <form action="/login" method="POST">
+            <div class="form-group">
+              <label for="email">Admin Username</label>
+              <input type="text" class="form-control" name="username">
+            </div>
+            <div class="form-group">
+              <label for="password">Admin Password</label>
+              <input type="password" class="form-control" name="password">
+            </div>
+            <div class="admin-form-buttons">
+              <a href="/" class="btn btn-secondary border-0">Home Page</a>
+              <button type="submit" class="btn btn-dark">Login</button>
+            </div>
+          </form>
+      </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

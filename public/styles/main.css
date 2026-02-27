@@ -1,0 +1,448 @@
+/* General styles */
+h1{
+    color: rgb(0,115,178) !important;
+}
+
+body{
+    background-image: linear-gradient(to right, #FFFFFF,#FFFFFF, #0d6efd);
+}
+
+/* Footer styles */
+footer{
+    color: #A0937D;
+}
+
+.label{
+    color: rgb(92, 177, 241);
+    font-size: 20px;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+footer {
+    text-align: center;     
+    padding: 10px;          
+    margin-top: auto;       
+}
+/* Home page */
+.container {
+    padding: 10px;          
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.form-container {
+    flex: 1;
+    max-width: 55%;         
+    margin-top: 50px;
+}
+
+.image-container {
+    flex: 1;
+    max-width: 45%;         /* Adjust width for the image */
+    text-align: left;       /* Align image to the right */
+}
+
+.home-page-btn-container .teacher-btn {
+  background-color: #0d6efd;
+  color: white;
+  padding: 20px 40px;   /* controls button size */
+  font-size: 22px;     /* controls text size */
+  font-weight: 600;
+}
+
+.home-page-btn-container .student-btn {
+  background-color: #FFFFFF;
+  color: #233178;
+  padding: 20px 40px;   /* controls button size */
+  font-size: 22px;     /* controls text size */
+  font-weight: 600;
+  border: 1px solid black;
+}
+
+/* Teacher events page */
+.teacher-page{
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  min-height: 90vh;
+}
+
+.teacher-page .new-post-button-container{
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.teacher-page .new-post-button-container .btn{
+  min-width: 100px;
+}
+
+.events-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;  
+    background-color: #f8f9fa;                   /* Light background color */
+    border-radius: 10px;                           /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);    /* Subtle shadow */
+    padding: 20px;                                 /* Padding around the content */
+    margin: 20px auto;                              /* Center the container with some margin */
+    max-width: 100%;                                 /* Adjust the width of the container */
+    border: 1px solid #ddd;                       /* Border around the container */
+  }
+
+  .events-container .individual-event{
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 5px;
+    border: 1px solid #ccc;                       
+    border-radius: 5px;                             /* Rounded corners */
+    background-color: #f9f9f9;                    
+  }
+  
+  .events-container .individual-event ul {
+    font-size: 1em;                                 /* Make the text a larger */
+    color: #333;                                  
+    border-radius: 5px;                             
+  }
+
+  .events-container .individual-event .event-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .event-buttons button {
+    min-width: 80px;
+}
+
+/* Teacher create new event page */
+.new-event-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 115px;
+}
+
+.new-event-container .form-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.new-event-container .form-container form{
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+/* Create event form input styling */
+.form-container input,
+.form-container textarea,
+.form-container select {
+  width: 100%;                 
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;          
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.new-event-container .form-container .new-event-button-form-contaner{
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+/* Teacher edit event page */
+.edit-event-container{
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  padding-bottom: 115px;
+}
+
+.edit-event-container .form-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 2;
+}
+
+.edit-event-container .form-container form{
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+.edit-event-container .edit-event-image-container{
+  flex: 1;
+}
+
+/* Create event form input styling */
+.form-container input,
+.form-container textarea,
+.form-container select {
+  width: 100%;                 
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;          
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.edit-event-container .form-container .edit-event-button-form-contaner{
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+/* Individual event teacher page */
+.individual-event-teacher-page{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  min-height: 90vh;
+  gap: 150px;
+}
+
+.individual-event-teacher-page .individual-event-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.individual-event-teacher-page .individual-event-container .event-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.individual-event-teacher-page .teacher-individual-page-button-navigation-container{
+  margin-top: 50px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Student events page */
+.student-page{
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  min-height: 90vh;
+}
+
+.student-page .student-nav-button-container{
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.student-page .student-nav-button-container .btn{
+  min-width: 150px;
+}
+
+.events-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;  
+    background-color: #f8f9fa;                   /* Light background color */
+    border-radius: 10px;                           /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);    /* Subtle shadow */
+    padding: 20px;                                 /* Padding around the content */
+    margin: 20px auto;                              /* Center the container with some margin */
+    max-width: 100%;                                 /* Adjust the width of the container */
+    border: 1px solid #ddd;                       /* Border around the container */
+  }
+
+  .events-container .individual-event{
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 5px;
+    border: 1px solid #ccc;                       
+    border-radius: 5px;                             /* Rounded corners */
+    background-color: #f9f9f9;                    
+  }
+  
+  .events-container .individual-event ul {
+    font-size: 1em;                                 /* Make the text a larger */
+    color: #333;                                  
+    border-radius: 5px;                             
+  }
+
+  .events-container .individual-event ul li .text-danger {
+    color: red;
+    font-weight: bold;                          
+  }
+
+  .events-container .individual-event ul li .text-success {
+    color: green; 
+    font-weight: bold;                         
+  }
+
+  .events-container .individual-event .event-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .event-buttons button {
+    min-width: 120px;
+}
+
+/* Admin login page */
+.admin-login-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-login-container .card{
+  width: 400px;
+  margin-bottom: 200px;
+}
+
+.admin-login-container .card form .admin-form-buttons{
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.admin-login-container .card form .admin-form-buttons button{
+  min-width: 110px;
+}
+
+/* Student login page */
+.student-login-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-login-container .card{
+  width: 400px;
+  margin-bottom: 200px;
+}
+
+.student-login-container .card .card-body form{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Student registration form input styling */
+.student-registration-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 115px;
+}
+
+.student-registration-container .form-container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.student-registration-container .form-container form{
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+/* Create event form input styling */
+.form-container input,
+.form-container textarea,
+.form-container select {
+  width: 100%;                 
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;          
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.student-registration-container .form-container .student-registration-button-form-contaner{
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.student-registration-container .form-container .student-registration-button-form-contaner button{
+  min-width: 120px;
+}
+
+.student-individual-page-button-registration-container{
+  display: flex;
+  flex-direction: column;
+  flex: 1/2;
+}
+
+.student-individual-page-button-registration-container form{
+  display: flex;
+  flex-direction: column;
+}
+
+.student-individual-page-button-registration-container form .event-booking-buttons{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.student-individual-page-button-registration-container form .event-booking-buttons button{
+  min-width: 100px;
+  margin-top: 10px;
+}
+
+.student-individual-page-button-registration-container form .event-booking-buttons a{
+  min-width: 110px;
+  margin-top: 10px;
+}
+
+/* Media query for smaller screens (less than 768px) */
+@media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .form-container {
+      width: 40%;
+      text-align: center;
+    }
+  
+    .image-container {
+      width: 80%;                                   /* Adjust image width for smaller screens */
+      margin: 0 auto;                               /* Center the image inside */
+    }
+    textarea {
+        width: 100%;                                /* Ensure textarea is responsive */
+        max-width: 100%;
+    }
+  }

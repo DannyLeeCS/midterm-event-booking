@@ -1,0 +1,30 @@
+<!-- Individual Event Student View -->
+
+<!-- The page's header -->
+<%- include("partials/header.ejs") %>
+<div class="individual-event-teacher-page">
+  <!-- Container containing all events -->
+  <div class="individual-event-container">
+    <!-- Display the note -->
+      <h4> <%= eventRow.title %> </h4>
+      <p>Event description: <%= eventRow.short_desc %></p>
+      <ul>
+        <li>Event Date: <%= eventRow.event_date %> </li> 
+        <li>Start Time: <%= eventRow.start_time %> - End Time: <%= eventRow.end_time %> </li> 
+        <li>Location: <%= eventRow.location %></li>
+        <li>Ticket price: <%= eventRow.ticket_price %></li>
+        <li>Tickets Left: <%= eventRow.tickets_left %></li>
+        <li>Event Details: <%= eventRow.details %></li>
+
+      </ul>
+  </div>
+
+  <!-- Button for creating a new post, this button takes user back to the home page to post new notes -->
+  <div class="student-individual-page-button-navigation-container d-flex justify-content-center">
+    <a href="/student-events">
+      <button class="btn btn-secondary border-0 btn-lg">All Events</button>
+    </a>
+  </div>
+</div>
+<!-- The page's footer -->
+<%- include("partials/footer.ejs") %>

@@ -1,0 +1,136 @@
+<!-- Admin Teacher Create New Event -->
+
+<!-- The header for this page -->
+<%- include("partials/header.ejs") %>
+<!-- JS file to enforce word limits for short description and event details -->
+<script src="/js/wordLimit.js"></script>
+
+<!-- Overall container for the form and buttons -->
+<div class="new-event-container">
+  <!-- Input form on the left -->
+  <div class="form-container">
+    <h1>Create Your New Exciting Event</h1>
+    <form action="/submit-new-event" method="post">
+      <!-- Title -->
+      <label for="title"><strong>Title</strong></label>
+      <input
+        id="title"
+        name="title"
+        type="text"
+        placeholder="Event title..."
+        maxlength="50"
+        required
+      />
+      <br>
+
+      <!-- Short description -->
+      <label for="shortDesc"><strong>Short description (max 20 words)</strong></label>
+        <textarea
+          id="shortDesc"
+          name="shortDesc"
+          rows="2"
+          placeholder="Short summary..."
+          data-max-words="20"  
+          required
+        ></textarea>
+      <!-- Word counter for input field -->
+      <div class="form-text">
+        <span class="current-count" data-for="shortDesc">0</span> / 20 words
+      </div>
+      <br>
+
+      <!-- Date, no past date allowed -->
+      <label for="eventDate"><strong>Date</strong></label>
+      <input
+        id="eventDate"
+        name="eventDate"
+        type="date" min="<%= new Date().toISOString().split('T')[0] %>" required />
+      <br>
+
+      <!-- Start time with 15 mins increment/decrement -->
+      <label for="startTime"><strong>Start time</strong></label>
+      <input
+        id="startTime"
+        name="startTime"
+        type="time"
+        step="900"
+        required
+      />
+      <br>
+
+      <!-- End time with 15 mins increment/decrement -->
+      <label for="endTime"><strong>End time</strong></label>
+      <input
+        id="endTime"
+        name="endTime"
+        type="time"
+        step="900"
+        required
+      />
+      <br>
+
+      <!-- Pick from a list for location -->
+      <label for="location"><strong>Location</strong></label>
+      <select id="location" name="location" required>
+        <option value="">-- Select a location --</option>
+        <option value="West Building - Room 1">West Building - Room 1</option>
+        <option value="East Building - Room 1">East Building - Room 1</option>
+        <option value="Online">Online</option>
+      </select>
+      <br>
+
+      <!-- Total number of tickets -->
+      <label for="totalTickets"><strong>Total number of tickets</strong></label>
+      <input
+        id="totalTickets"
+        name="totalTickets"
+        type="number"
+        min="1"              
+        step="1"
+        required
+      />
+      <br>
+
+      <!-- Ticket price -->
+      <label for="ticketPrice"><strong>Ticket price (USD)</strong></label>
+      <input
+        id="ticketPrice"
+        name="ticketPrice"
+        type="number"
+        min="0"              
+        step="0.1"          
+        placeholder="e.g. 25.00"
+        required
+      />
+      <br>
+
+      <!-- Event details -->
+      <label for="details"><strong>Event details (max 200 words)</strong></label>
+      <textarea
+        id="details"
+        name="details"        
+        rows="10"
+        cols="50"
+        placeholder="Type your event details here..."
+        data-max-words="200"  
+        required
+      ></textarea>
+      
+      <!-- word counter -->
+      <div class="form-text">
+        <span class="current-count" data-for="details">0</span> / 200 words
+      </div>
+
+<!-- All posts button -->
+      <div class="new-event-button-form-contaner">
+        <a href="/teacher-events">
+          <button type="button" class="btn btn-secondary border-0">All Events</button>
+        </a>
+        <button type="submit" class="btn btn-primary border-0">Post Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- This page's footer -->
+<%- include("partials/footer.ejs") %>

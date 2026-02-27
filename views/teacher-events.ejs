@@ -1,0 +1,75 @@
+<!-- All events adminn teacher view -->
+
+<!-- The page's header -->
+<%- include("partials/header.ejs") %>
+<div class="teacher-page">
+  <h1> Your events </h1>
+
+  <!-- Container containing all events -->
+  <div class="events-container">
+    <!-- Logic to display all the notes -->
+    <% if(eventRows.length >= 1){ %>         <!-- display all notes in case there is at least one note -->
+      <!-- Iterates through the array of notes -->
+      <% for(i=0; i< eventRows.length; i++){ %>
+            <!-- Display the notes -->
+            
+            <div class="individual-event">
+              <a href="/individual-event-teacher-view/<%= eventRows[i].id %>">
+                <h4><%= eventRows[i].title %></h4>
+              </a>
+              <p>Event description: <%= eventRows[i].short_desc %></p>
+              
+                <ul>
+                  <li>Event Date: <%= eventRows[i].event_date %></li>
+                  <li>Start Time: <%= eventRows[i].start_time %> - End Time: <%= eventRows[i].end_time %> </li>
+                  <li>Location: <%= eventRows[i].location %> </li>
+                  <li>Total Tickets: <%= eventRows[i].total_tickets %></li>
+                  <li>Ticket price: <%= eventRows[i].ticket_price %> </li> 
+                  <li>
+                    <% if (eventRows[i].tickets_left === 0) { %>
+                      <p class="text-danger">Sold out</p>
+                    <% } else { %>
+                      <p class="text-success">
+                        <%= eventRows[i].tickets_left %> tickets remaining
+                      </p>
+                    <% } %>
+                  </li> 
+                </ul>
+              
+              <div class="event-buttons">
+                <!-- The edit Button -->
+                <form action="/edit-event/<%= eventRows[i].id %>" method="get" style="display:inline-block;">
+                  <button type="submit" class="btn btn-primary">Edit</button>
+                </form>
+
+                <!-- The delete Button -->
+                <form action="/delete/<%= eventRows[i].id %>" method="post" style="display:inline-block;">
+                  <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+              </div>
+            </div>
+              <!-- For each note, shows an edit and delete post button -->
+
+      <!-- If there is no note, display a message -->          
+      <% } %>
+    <% } else { %>
+      <div class="individual-event">
+        <p>You don't have any event yet</p>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Button for creating a new post, this button takes user back to the home page to post new notes -->
+  <div class="new-post-button-container d-flex justify-content-center">
+    <form action="/logout" method="post" style="display:inline-block;">
+      <button type="submit" class="btn btn-danger">Log Out</button>
+    </form>
+
+    <a href="/create-new-event">
+      <button class="btn btn-primary border-0">New Event</button>
+    </a>
+
+  </div>
+</div>
+<!-- The page's footer -->
+<%- include("partials/footer.ejs") %>

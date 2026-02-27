@@ -1,0 +1,73 @@
+<!-- Student Registration Page -->
+
+<!-- The header for this page -->
+<%- include("partials/header.ejs") %>
+<!-- JS file to enforce word limits for short description and event details -->
+<script src="/js/studentRegisterPasswordCheck.js"></script>
+
+<!-- Overall container for the form and buttons -->
+<div class="student-registration-container">
+  <!-- Input form on the left -->
+  <div class="form-container">
+    <h1>Register to See All Exciting Events</h1>
+    <form action="/student-register" method="post">
+      <!-- Student name -->
+      <label for="name"><strong>Your name</strong></label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="e.g. John Doe"
+        maxlength="50"
+        required
+      />
+      <br>
+
+      <!-- Student Email -->
+      <label for="email"><strong>Your email</strong></label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="student@example.com"
+          required
+        />
+      <br>
+
+      <!-- Password -->
+      <label for="password"><strong>Password</strong></label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Create a password..."
+        minlength="6"
+        required
+      />
+      <br>
+
+      <!-- Confirm password client-side check -->
+      <label for="confirmPassword"><strong>Confirm password</strong></label>
+      <input
+        id="confirmPassword"
+        name="confirmPassword"
+        type="password"
+        placeholder="Re-type your password..."
+        minlength="6"
+        required
+      />
+      <br>
+
+<!-- All posts button -->
+      <div class="student-registration-button-form-contaner">
+        <a href="/student-login">
+          <button type="button" class="btn btn-secondary border-0">Login Page</button>
+        </a>
+        <button type="submit" class="btn btn-primary border-0">Register</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- This page's footer -->
+<%- include("partials/footer.ejs") %>

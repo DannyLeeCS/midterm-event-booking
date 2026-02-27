@@ -1,0 +1,66 @@
+<!-- Events the student has signed up for -->
+
+<!-- The page's header -->
+<%- include("partials/header.ejs") %>
+<div class="student-page">
+  <h1> Your Registered Events </h1>
+
+  <!-- Container containing all events -->
+  <div class="events-container">
+    <!-- Logic to display all the notes -->
+    <% if(eventRows.length >= 1){ %>         <!-- display all notes in case there is at least one note -->
+      <!-- Iterates through the array of notes -->
+      <% for(i=0; i< eventRows.length; i++){ %>
+            <!-- Display the notes -->
+            
+            <div class="individual-event">
+              <a href="/individual-event-student-view/<%= eventRows[i].id %>">
+                <h4><%= eventRows[i].title %></h4>
+              </a>
+              <p>Event description: <%= eventRows[i].short_desc %></p>
+              
+                <ul>
+                  <li>Event Date: <%= eventRows[i].event_date %></li>
+                  <li>Start Time: <%= eventRows[i].start_time %> - End Time: <%= eventRows[i].end_time %> </li>
+                  <li>Location: <%= eventRows[i].location %> </li>
+                  <li>Total Tickets: <%= eventRows[i].total_tickets %></li>
+                  <li class="text-info">You Booked: <%= eventRows[i].my_quantity %> ticket(s)</li>
+                  <li>Ticket price: <%= eventRows[i].ticket_price %> </li> 
+                  <li>
+                    <% if (eventRows[i].tickets_left === 0) { %>
+                      <p class="text-danger">Sold out</p>
+                    <% } else { %>
+                      <p class="text-success">
+                        <%= eventRows[i].tickets_left %> tickets remaining
+                      </p>
+                    <% } %>
+                  </li> 
+                </ul>
+              
+              <div class="event-buttons">
+                <!-- The edit Button -->
+                <form action="/opt-out-from-event/<%= eventRows[i].id %>" method="post" style="display:inline-block;">
+                  <button type="submit" class="btn btn-danger">Opt Out</button>
+                </form>
+              </div>
+            </div>
+
+      <!-- If there is no registered event, display a message -->          
+      <% } %>
+    <% } else { %>
+      <div class="individual-event">
+        <p>You haven't registered for any event yet</p>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Button for creating a new post, this button takes user back to the home page to post new notes -->
+  <div class="student-nav-button-container d-flex justify-content-center">
+    <a href="/student-events">
+      <button class="btn btn-primary border-0 btn-primary">Student Events</button>
+    </a>
+
+  </div>
+</div>
+<!-- The page's footer -->
+<%- include("partials/footer.ejs") %>
